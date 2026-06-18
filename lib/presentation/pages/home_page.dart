@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:my_movies/domain/entities/movie_detail.dart';
 import 'package:my_movies/presentation/bloc/tmdb/tmdb_bloc.dart';
 import 'package:my_movies/presentation/bloc/tmdb/tmdb_event.dart';
 import 'package:my_movies/presentation/bloc/tmdb/tmdb_state.dart';
+import 'package:my_movies/presentation/utils/colors.dart';
 import 'package:my_movies/presentation/widgets/app_bar.dart';
-import 'package:my_movies/presentation/widgets/tmdb/movie_hero_slider.dart';
-import 'package:my_movies/presentation/widgets/tmdb/movie_section.dart';
+import 'package:my_movies/presentation/widgets/tmdb/home/movie_hero_slider.dart';
+import 'package:my_movies/presentation/widgets/tmdb/home/movie_section.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -30,14 +32,20 @@ class _HomePageState extends State<HomePage> {
       body: BlocBuilder<TmdbBloc, TmdbState>(
         builder: (context, state) {
           if (state is TmdbLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(
+              child: CircularProgressIndicator(color: MColors.accent),
+            );
           }
 
-          if (state is TmdbLoaded) {
+          if (state is TmdbDashboardLoaded) {
+            final heroMovies = (List<MovieDetail>.from(
+              state.trendingMovies,
+            )..shuffle()).take(5).toList();
+
             return ListView(
               padding: const EdgeInsets.only(top: 16.0, bottom: 100.0),
               children: [
-                MovieHeroSlider(movies: state.popularMovies),
+                MovieHeroSlider(movies: heroMovies),
                 const SizedBox(height: 24),
                 MovieSection(
                   header: 'Trending Movies',

@@ -26,6 +26,7 @@ class MovieDetail {
   final bool video;
   final double voteAverage;
   final int voteCount;
+  final List<Cast>? cast;
 
   MovieDetail({
     required this.adult,
@@ -55,11 +56,12 @@ class MovieDetail {
     required this.video,
     required this.voteAverage,
     required this.voteCount,
+    this.cast,
   });
 
-  // Helper untuk mendapatkan URL Full Image
   String get fullPosterUrl => 'https://image.tmdb.org/t/p/w500$posterPath';
   String get fullBackdropUrl => 'https://image.tmdb.org/t/p/w1280$backdropPath';
+  String get releaseYear => releaseDate.split('-').first;
 }
 
 // --- Sub Entities ---
@@ -116,4 +118,22 @@ class SpokenLanguage {
     required this.iso6391,
     required this.name,
   });
+}
+
+class Cast {
+  final int id;
+  final String name;
+  final String character;
+  final String? profilePath;
+
+  Cast({
+    required this.id,
+    required this.name,
+    required this.character,
+    this.profilePath,
+  });
+
+  String get fullProfileUrl => profilePath != null
+      ? 'https://image.tmdb.org/t/p/w185$profilePath'
+      : 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
 }

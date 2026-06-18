@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:my_movies/domain/entities/movie_detail.dart';
+import 'package:my_movies/presentation/pages/movie_list_page.dart';
 import 'package:my_movies/presentation/utils/typography.dart';
-import 'package:my_movies/presentation/widgets/tmdb/movie_poster_card.dart';
+import 'package:my_movies/presentation/widgets/tmdb/home/movie_poster_card.dart';
 
 class MovieSection extends StatelessWidget {
   final List<MovieDetail> movies;
@@ -21,7 +22,13 @@ class MovieSection extends StatelessWidget {
               const Spacer(),
               TextButton(
                 onPressed: () {
-                  // Navigate to Movie List Page (implement later)
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          MovieListPage(title: header, movies: movies),
+                    ),
+                  );
                 },
                 child: Text('See All', style: MTypography.captionAccent),
               ),
@@ -37,7 +44,11 @@ class MovieSection extends StatelessWidget {
             itemCount: 7,
             itemBuilder: (context, index) {
               final movie = movies[index];
-              return MoviePosterCard(imageUrl: movie.fullPosterUrl);
+              return MoviePosterCard(
+                imageUrl: movie.fullPosterUrl,
+                tmdbId: movie.id,
+                title: movie.title,
+              );
             },
           ),
         ),

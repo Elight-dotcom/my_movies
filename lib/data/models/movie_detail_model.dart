@@ -29,6 +29,7 @@ class MovieDetailModel extends MovieDetail {
     required super.video,
     required super.voteAverage,
     required super.voteCount,
+    super.cast,
   });
 
   factory MovieDetailModel.fromJson(Map<String, dynamic> json) {
@@ -78,11 +79,16 @@ class MovieDetailModel extends MovieDetail {
       video: json['video'] ?? false,
       voteAverage: (json['vote_average'] as num?)?.toDouble() ?? 0.0,
       voteCount: json['vote_count'] ?? 0,
+      cast: json['credits'] != null
+          ? (json['credits']['cast'] as List?)
+                ?.map((e) => CastModel.fromJson(e))
+                .toList()
+          : null,
     );
   }
 }
 
-// --- Sub Models (Masing-masing menginduk ke -nya) ---
+// --- Sub Models ---
 
 class CollectionModel extends Collection {
   CollectionModel({
@@ -151,6 +157,24 @@ class SpokenLanguageModel extends SpokenLanguage {
       englishName: json['english_name'] ?? '',
       iso6391: json['iso_3166_1'] ?? '',
       name: json['name'] ?? '',
+    );
+  }
+}
+
+class CastModel extends Cast {
+  CastModel({
+    required super.id,
+    required super.name,
+    required super.character,
+    super.profilePath,
+  });
+
+  factory CastModel.fromJson(Map<String, dynamic> json) {
+    return CastModel(
+      id: json['id'] ?? 0,
+      name: json['name'] ?? '',
+      character: json['character'] ?? '',
+      profilePath: json['profile_path'],
     );
   }
 }

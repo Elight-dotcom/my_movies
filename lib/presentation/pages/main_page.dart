@@ -14,23 +14,28 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NavigationBloc, NavigationState>(
-      builder: (context, state) {
-        return Scaffold(
-          backgroundColor: MColors.background,
-          extendBody: true,
-          body: IndexedStack(
-            index: state.currentIndex,
-            children: const [HomePage(), SearchPage(), FavoritePage()],
-          ),
-          bottomNavigationBar: BottomNav(
-            currentIndex: state.currentIndex,
-            onTap: (index) {
-              context.read<NavigationBloc>().add(ChangeTabEvent(index));
-            },
-          ),
-        );
+    return BlocListener<NavigationBloc, NavigationState>(
+      listener: (context, state) {
+        FocusManager.instance.primaryFocus?.unfocus();
       },
+      child: BlocBuilder<NavigationBloc, NavigationState>(
+        builder: (context, state) {
+          return Scaffold(
+            backgroundColor: MColors.background,
+            extendBody: true,
+            body: IndexedStack(
+              index: state.currentIndex,
+              children: const [HomePage(), SearchPage(), FavoritePage()],
+            ),
+            bottomNavigationBar: BottomNav(
+              currentIndex: state.currentIndex,
+              onTap: (index) {
+                context.read<NavigationBloc>().add(ChangeTabEvent(index));
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 }

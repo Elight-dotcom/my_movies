@@ -25,4 +25,50 @@ class TmdbRepositoryImpl implements TmdbRepository {
   Future<List<MovieDetailModel>> fetchUpcomingMovies() {
     return apiDatasource.fetchUpcomingMovies();
   }
+
+  @override
+  Future<MovieDetailModel> fetchMovieDetail(int tmdbId) {
+    return apiDatasource.fetchMovieDetail(tmdbId);
+  }
+
+  @override
+  Future<List<MovieDetailModel>> fetchMovieRecommendation(int tmdbId) {
+    return apiDatasource.fetchMovieRecommendation(tmdbId);
+  }
+
+  @override
+  Future<List<MovieDetailModel>> fetchSearchMovies(String query) {
+    return apiDatasource.fetchSearchMovies(query);
+  }
+
+  @override
+  Future<List<MovieDetailModel>> fetchFavoriteMovies({
+    required int accountId,
+    required String sessionId,
+  }) {
+    return apiDatasource.fetchFavoriteMovies(
+      accountId: accountId,
+      sessionId: sessionId,
+    );
+  }
+
+  @override
+  Future<void> toggleFavorite({
+    required int accountId,
+    required String sessionId,
+    required int mediaId,
+    required bool isFavorite,
+  }) {
+    return apiDatasource.toggleFavorite(
+      accountId: accountId,
+      sessionId: sessionId,
+      mediaId: mediaId,
+      isFavorite: isFavorite,
+    );
+  }
+
+  @override
+  Future<bool> fetchMovieAccountState(int movieId, String sessionId) {
+    return apiDatasource.fetchMovieAccountState(movieId, sessionId);
+  }
 }
